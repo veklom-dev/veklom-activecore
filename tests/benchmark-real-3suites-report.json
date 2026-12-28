@@ -1,0 +1,21 @@
+{
+  "executedAt": "2026-12-06T01:44:59.901Z",
+  "results": {
+    "veklom-sec:latest": {
+      "humanEvalPython": "7/10",
+      "mmluSecuritySystems": "10/10",
+      "bfclJsonToolCall": "10/10",
+      "total": "27/30",
+      "pct": 90,
+      "avgLatencyMs": 10091
+    },
+    "llama3.2:latest": {
+      "humanEvalPython": "8/10",
+      "mmluSecuritySystems": "10/10",
+      "bfclJsonToolCall": "10/10",
+      "total": "28/30",
+      "pct": 93.3,
+      "avgLatencyMs": 9484
+    }
+  }
+}

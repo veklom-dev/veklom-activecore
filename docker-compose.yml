@@ -1,0 +1,26 @@
+services:
+  activecore:
+    image: node:22-slim
+    working_dir: /app
+    command: ["node", "dist-server/server.mjs"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      ACTIVECORE_DATA_DIR: /app/data
+      ACTIVECORE_API_KEY: "${ACTIVECORE_API_KEY:-}"
+    volumes:
+      - .:/app:ro
+      - activecore_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v3/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  activecore_data:

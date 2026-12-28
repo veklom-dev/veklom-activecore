@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- VEKLOM Micro Identity (<=24px: drop inner cyan brackets, thicken solid V inside hexagon wall) -->
+  <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#0B4F6C" stroke-width="6" stroke-linejoin="miter"/>
+  <polygon points="17,19 26,19 32,35 38,19 47,19 32,51" fill="#0B4F6C"/>
+</svg>

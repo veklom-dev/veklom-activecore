@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- VEKLOM Master Mark (Light Enterprise Surface: #0B4F6C Slate Teal + #06B6D4 Cyan) -->
+  <!-- Outer Hexagon (64x64 grid, flat geometric, zero bevels/glows) -->
+  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" stroke="#0B4F6C" stroke-width="4" stroke-linejoin="miter"/>
+  <!-- Thin Inner Cyan Corner Brackets (32px+ only) -->
+  <polyline points="21,15.5 32,9.5 43,15.5" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="13.5,24 13.5,43 24.5,49.5" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="50.5,24 50.5,43 39.5,49.5" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Bold Central V (60deg/30deg aligned with hexagon facets) -->
+  <polygon points="17.5,20 25,20 32,37 39,20 46.5,20 32,51" fill="#0B4F6C"/>
+</svg>

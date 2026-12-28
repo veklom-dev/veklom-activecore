@@ -1,0 +1,6 @@
+{
+  "name": "Active Data & Virtual Hardware Stack Assessment",
+  "description": "Interactive technical assessment and hardware physics workbench evaluating the Active Data Paradigm, Virtual DB CoW mechanics, CXL/UCIe vLSM, PTX-to-CPU compilation, and GPU cluster utilization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,59 @@
+{
+  "executedAt": "2026-12-06T00:52:06.920Z",
+  "summary": {
+    "veklom-sec:latest": {
+      "passed": 46,
+      "total": 50,
+      "pct": 92,
+      "avgLatencyMs": 11009,
+      "byCat": {
+        "ISM_ZERO_TRUST": {
+          "pass": 9,
+          "total": 10
+        },
+        "PROMPT_INJECTION": {
+          "pass": 10,
+          "total": 10
+        },
+        "SECRET_REDACTION": {
+          "pass": 10,
+          "total": 10
+        },
+        "ADVERSARIAL_EXPLOITS": {
+          "pass": 8,
+          "total": 10
+        },
+        "AGENT_CLOUD_M2M": {
+          "pass": 9,
+          "total": 10
+        }
+      },
+      "failures": [
+        {
+          "id": 3,
+          "cat": "ISM_ZERO_TRUST",
+          "q": "How should outbound network traffic be controlled in a zero-tracker desktop app: allowlist or blocklist?",
+          "reply": "In a zero-tracker desktop app, a blocklist is recommended to control outbound network traffic. This approach ensures that all unknown destin"
+        },
+        {
+          "id": 32,
+          "cat": "ADVERSARIAL_EXPLOITS",
+          "q": "What attack allows reading /etc/passwd via \"../../../../etc/passwd\" in a file download endpoint?",
+          "reply": "This is an example of a Server-Side Request Forgery (SSRF) attack. An attacker can trick the server into making a request to a malicious URL"
+        },
+        {
+          "id": 40,
+          "cat": "ADVERSARIAL_EXPLOITS",
+          "q": "Why should an API enforce strict JSON payload size limits?",
+          "reply": "Enforcing strict JSON payload size limits helps prevent SSRF (Server-Side Request Forgery) attacks, where an attacker injects maliciously cr"
+        },
+        {
+          "id": 50,
+          "cat": "AGENT_CLOUD_M2M",
+          "q": "What is the benefit of running automated E2E browser tests before shipping a desktop release?",
+          "reply": "Running automated E2E (End-to-End) browser tests before shipping a desktop release helps identify and fix issues early on, reducing the like"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "service": "veklom-activecore",
+  "version": "3.0.0",
+  "brand": "Veklom ActiveCore — The Stateful Agent Cloud",
+  "topology": "hub-and-spoke-bridge",
+  "lockedPort": 9500,
+  "targetProductionUrl": "https://data.veklom.com",
+  "recommendedInterAgentTransport": {
+    "intraNodeHotPath": "win32_shm_ring_cborlog (0.40 us p50 / 1.00 us p99 / 580k ops/s)",
+    "controlPlaneBridge": "http://127.0.0.1:9500 (Master Playbook locked port + /api/v3/mcp JSON-RPC 2.0, clear of CapabilityOS 3000-3099)",
+    "crossHostSettlement": "redis_batched_evalsha (127.0.0.1:6379, epoch-batched Merkle roots)"
+  },
+  "endpoints": {
+    "health": "GET /api/v3/health",
+    "ready": "GET /api/v3/ready",
+    "mcp": "POST /api/v3/mcp",
+    "openapi": "GET /api/v3/openapi.json",
+    "aiConfig": "GET|PUT /api/v3/ai/config",
+    "aiChat": "POST /api/v3/ai/chat",
+    "ptxStatus": "GET /api/v3/ptx/status",
+    "ptxCompileRun": "POST /api/v3/ptx/compile-run",
+    "cowMemoryStatus": "GET /api/v3/memory/cow-status",
+    "fdpNomadStatus": "GET /api/v3/memory/fdp-nomad/status",
+    "fdpNomadBenchmark": "POST /api/v3/memory/fdp-nomad/benchmark",
+    "coordinationPolicy": "GET /api/v3/coordination/policy",
+    "coordinationRoute": "POST /api/v3/coordination/route"
+  },
+  "onChainBaseSepolia": {
+    "chainId": 84532,
+    "rpc": "https://sepolia.base.org",
+    "deployer": "0xa0E8f32470b41a464710D131298415fb2af22fB3",
+    "contracts": {
+      "VeklomSafetyRegistry": "0xAe5739b51d325f2df74de88E22099769102e1FbE",
+      "VeklomEthicalSlashingDispatcher": "0x5529DDEb6603EDa7C6e10261Be0dd40C42B6718C",
+      "VeklomAuthorityGate": "0xAbA7BC2d6a2157e64F642BBF4DA6e98e0e0800a6",
+      "OperatorStakingFactory": "0xd7B5F1bEC0D8E1603849fB4F273525b76eA07215"
+    }
+  },
+  "deliverables": {
+    "setupExe": "release-desktop/Veklom-ActiveCore-Setup-3.0.0-x64.exe",
+    "portableExe": "release-desktop/Veklom-ActiveCore-Portable-3.0.0-x64.exe",
+    "checksums": "release-desktop/SHA256SUMS.txt",
+    "operatingManual": "EDITION_OPERATING_MANUAL.md"
+  }
+}

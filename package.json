@@ -1,0 +1,53 @@
+{
+  "name": "veklom-activecore",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Veklom ActiveCore Sovereign Control Plane & Spatial OS",
+  "author": "Veklom ActiveCore",
+  "main": "desktop/electron-main.cjs",
+  "type": "module",
+  "bin": {
+    "activecore": "./cli/activecore.ts"
+  },
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cli": "tsx cli/activecore.ts",
+    "desktop:build-server": "esbuild server.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist-server/server.mjs",
+    "desktop:dev": "npm run desktop:build-server && electron desktop/electron-main.cjs",
+    "desktop:pack": "npm run build && npm run desktop:build-server && electron-builder --config desktop/electron-builder.yml --win nsis portable --x64",
+    "clean": "rm -rf dist dist-server server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "three": "^0.187.0",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
