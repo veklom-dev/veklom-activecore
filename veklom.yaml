@@ -19,12 +19,12 @@ organization:
   province: "ON"
   governing_statute: "Canada Business Corporations Act"
   incorporation:
-    status: "REPORTED"
-    corporation_number: null
-    verification_status: "PENDING"
-    evidence_reference: null
+    status: "INCORPORATED"
+    corporation_number: "1846466-9"
+    verification_status: "REPORTED"
+    evidence_reference: "http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA"
   website: "https://veklom.com"
-  tagline: "Intelligence. Engineered. Verified."
+  tagline: "Where Cloud Meets Its Private Side."
   government_affiliation:
     claimed: false
     endorsement_claimed: false

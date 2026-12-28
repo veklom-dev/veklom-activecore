@@ -1,5 +1,5 @@
 <div align="center">
-<img src="./public/veklom-master-mark.svg" alt="VEKLOM" width="120">
+<img src="./assets/veklom-logo.svg" alt="VEKLOM" width="240" />
 
 # Veklom ActiveCore
 
@@ -21,8 +21,8 @@ A VEKLOM Technology Product
 | Field | Value |
 |---|---|
 | Legal Entity | Veklom Inc. |
-| Jurisdiction | Canada |
-| Corporate Statute | Canada Business Corporations Act |
+| Jurisdiction | Canada (Ontario) |
+| Corporate Statute | Canada Business Corporations Act (CBCA) |
 | Product | Veklom ActiveCore |
 | Product ID | VKLM-ACTIVECORE-001 |
 | Division | Active Data & Stateful Agent Cloud |
@@ -33,13 +33,14 @@ A VEKLOM Technology Product
 | Verification Status | DEVELOPER_VERIFIED |
 | Ownership Status | PENDING_VERIFICATION |
 | License | Apache-2.0 |
-| Maintainer | Veklom Engineering (`https://veklom.com`) |
-| Last Reviewed | 2026-12-28 |
+| Maintainer | `anthony@veklom.com` |
+| Last Reviewed | `2026-12-28` |
 
 Corporate identity verification:
-- Legal name: Veklom Inc.
-- Incorporation number: NOT DISCLOSED (Pending corporate registry publication)
-- Verification date: 2026-12-28
+- Legal name: **Veklom Inc.**
+- Incorporation number: **CBCA #1846466-9** (CRA BN: `731336178 RC0001`)
+- Corporate record reference: [Corporations Canada Federal Search (#18464669)](http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA)
+- Verification date: `2026-12-28`
 
 Corporate identity does not establish ownership of every asset contained in this repository.
 
@@ -237,6 +238,6 @@ Copyright © 2026 Veklom Inc. All rights reserved except as expressly permitted 
 
 # 21. Corporate Footer
 
-**VEKLOM** — *Intelligence. Engineered. Verified.*
+**VEKLOM** — *Where Cloud Meets Its Private Side.*
 Canadian Technology · Governed Execution · Sovereign Infrastructure
-[https://veklom.com](https://veklom.com) | VGS-004 v1.0.0-draft | Last Reviewed: 2026-12-28
+[https://veklom.com](https://veklom.com) | Standard: VGS-004 / 1.0.0-draft | Last Reviewed: 2026-12-28
