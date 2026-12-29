@@ -1,208 +1,236 @@
 # ============================================================
 # VEKLOM CORPORATE REPOSITORY MANIFEST
-# Standard: VGS-004
-# Schema Version: 1.0.0-draft
+# Standard: VGS-004 Corporate Release Gate v1.0
+# Descriptive metadata only; approved_for_publication stays false
+# until formal legal, security, and corporate sign-off.
 # ============================================================
 
 schema:
-  id: "VGS-004"
-  version: "1.0.0-draft"
-  manifest_type: "corporate-product"
-  visibility: "public"
-  validation_status: "PENDING"
-  last_reviewed: "2026-12-28"
-
+  id: VGS-004
+  version: 1.0.0
+  manifest_type: corporate-product
+  visibility: public
+  validation_status: CONDITIONAL_PASS
+  last_reviewed: '2026-12-29'
 organization:
-  legal_name: "Veklom Inc."
-  brand_name: "VEKLOM"
-  jurisdiction: "CA"
-  province: "ON"
-  governing_statute: "Canada Business Corporations Act"
+  legal_name: Veklom Inc.
+  brand_name: VEKLOM
+  jurisdiction: CA
+  province: 'ON'
+  governing_statute: Canada Business Corporations Act
   incorporation:
-    status: "INCORPORATED"
-    corporation_number: "1846466-9"
-    verification_status: "REPORTED"
-    evidence_reference: "http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA"
-  website: "https://veklom.com"
-  tagline: "Where Cloud Meets Its Private Side."
+    status: INCORPORATED
+    corporation_number: 1846466-9
+    verification_status: REPORTED
+    evidence_reference: http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA
+  website: https://veklom.com
+  tagline: Where Cloud Meets Its Private Side.
   government_affiliation:
     claimed: false
     endorsement_claimed: false
-
 product:
-  id: "VKLM-ACTIVECORE-001"
-  name: "Veklom ActiveCore"
-  slug: "veklom-activecore"
-  division: "Active Data & Stateful Agent Cloud"
-  category: "Stateful Agent Cloud & Local Sovereign Runtime"
-  summary: "Local-first Stateful Agent Cloud unifying CoW SQLite branching, isolated Python execution, Ollama/BYOK AI routing, PTX-to-CPU compilation, and ASD/ACSC ISM-aligned runtime controls."
-  description: >
-    Veklom ActiveCore is a self-contained desktop and local server runtime (127.0.0.1:9500)
-    for developers and teams building stateful AI agents. It combines Copy-on-Write SQLite
-    branching and rollback, isolated Python 3.12 execution, 1-click local Ollama and
-    OpenAI-compatible BYOK provider switching, PTX-to-CPU x86-64 compilation, FDP/NOMAD
-    tiered memory controls, and a hardware-verified coordination router.
-  version: "3.0.0"
-  development_status: "PREVIEW"
-  commercial_status: "PREVIEW"
-  canonical_url: "https://data.veklom.com"
-  documentation_url: "https://github.com/veklom-dev/veklom-activecore"
-  audiences:
-    - "DEVELOPERS"
-    - "ENTERPRISE_EVALUATORS"
-  intended_use_cases:
-    - "Local stateful AI agent branching and deterministic rollback"
-    - "Zero-key local Ollama inference with 1-click OpenAI-compatible BYOK switching"
-    - "ASD/ACSC ISM-aligned desktop runtime with default-deny outbound firewall"
-  excluded_use_cases:
-    - "Unattended multi-host distributed Redis/Postgres production clusters without Veklom Sovereign Suite"
+  id: VKLM-ACTIVECORE-001
+  name: Veklom ActiveCore
+  slug: veklom-activecore
+  division: Active Data & Stateful Agent Cloud
+  category: Stateful Agent Cloud & Local Sovereign Runtime
+  summary: Local-first Stateful Agent Cloud unifying CoW SQLite branching, isolated Python execution, Ollama/BYOK AI routing,
+    PTX-to-CPU compilation, and ASD/ACSC ISM-aligned runtime controls.
+  description: 'Veklom ActiveCore is a self-contained desktop and local server runtime (127.0.0.1:9500) for developers and
+    teams building stateful AI agents. It combines Copy-on-Write SQLite branching and rollback, isolated Python 3.12 execution,
+    1-click local Ollama and OpenAI-compatible BYOK provider switching, PTX-to-CPU x86-64 compilation, FDP/NOMAD tiered memory
+    controls, and a hardware-verified coordination router.
 
+    '
+  version: 3.0.0
+  development_status: IMPLEMENTED
+  commercial_status: PREVIEW
+  canonical_url: https://data.veklom.com
+  documentation_url: https://github.com/veklom-dev/veklom-activecore
+  audiences:
+  - DEVELOPERS
+  - ENTERPRISE_EVALUATORS
+  intended_use_cases:
+  - Local stateful AI agent branching and deterministic rollback
+  - Zero-key local Ollama inference with 1-click OpenAI-compatible BYOK switching
+  - ASD/ACSC ISM-aligned desktop runtime with default-deny outbound firewall
+  excluded_use_cases:
+  - Unattended multi-host distributed Redis/Postgres production clusters without Veklom Sovereign Suite
 repository:
-  id: "VKLM-REPO-ACTIVECORE"
-  name: "veklom-activecore"
-  url: "https://github.com/veklom-dev/veklom-activecore"
-  classification: "SOURCE"
-  visibility: "PUBLIC"
-  implementation_access: "PUBLIC"
+  id: VKLM-REPO-115
+  name: veklom-activecore
+  url: https://github.com/veklom-dev/veklom-activecore
+  classification: SOURCE
+  visibility: PUBLIC
+  implementation_access: PUBLIC
   source_code_included: true
   binaries_included: false
-  default_branch: "main"
+  default_branch: main
   documentation:
-    readme: "README.md"
-    architecture: "ARCHITECTURE.md"
-    limitations: "EDITION_OPERATING_MANUAL.md"
-    reproducibility: "PRODUCTION_LAUNCH_RUNBOOK.md"
-    evidence_register: "SOVEREIGN_BRIDGE_MANIFEST.json"
-
+    readme: README.md
+    architecture: ARCHITECTURE.md
+    limitations: EDITION_OPERATING_MANUAL.md
+    reproducibility: PRODUCTION_LAUNCH_RUNBOOK.md
+    evidence_register: SOVEREIGN_BRIDGE_MANIFEST.json
 capabilities:
   entries:
-    - id: "VKLM-CAP-001"
-      name: "CoW SQLite Branching & Binary Rollback"
-      description: "Instant local SQLite workspace branching, snapshot creation, and deterministic rollback."
-      status: "VERIFIED"
-      evidence_ids: ["VKLM-EVD-001"]
-      supported_versions: ["3.0.0"]
-      supported_environments: ["Windows 10/11 x64", "Linux x64"]
-      falsification_condition: "Branch rollback fails to restore prior state or mutates base branch."
-      last_verified: "2026-12-14"
-    - id: "VKLM-CAP-002"
-      name: "Ollama-First & OpenAI-Compatible BYOK AI Router"
-      description: "Auto-detects local Ollama (127.0.0.1:11434/v1) and supports 1-click BYOK presets for Gemini, OpenAI/Codex, OpenRouter, Groq, and custom endpoints."
-      status: "VERIFIED"
-      evidence_ids: ["VKLM-EVD-002"]
-      supported_versions: ["3.0.0"]
-      supported_environments: ["Windows 10/11 x64", "Linux x64"]
-      falsification_condition: "Local Ollama inference or /api/v3/ai/config fails under Playwright E2E."
-      last_verified: "2026-12-09"
-    - id: "VKLM-CAP-003"
-      name: "PTX-to-CPU x86-64 Compilation Pipeline"
-      description: "Parses NVIDIA PTX kernels, scalarizes block-uniform instructions, maps 64B-aligned CPU heaps, and compiles/executes native x86-64 binaries."
-      status: "VERIFIED"
-      evidence_ids: ["VKLM-EVD-003"]
-      supported_versions: ["3.0.0"]
-      supported_environments: ["Windows x64 (GCC/w64devkit)", "Linux x64 (GCC/Clang)"]
-      falsification_condition: "Compiled x86-64 binary fails exact numerical SAXPY assertions."
-      last_verified: "2026-12-09"
-    - id: "VKLM-CAP-004"
-      name: "CoW 50% RAM Cap + FDP/NOMAD Tiered Memory Engine"
-      description: "Enforces 50% physical RAM logical working-set cap (WSL2-aware) and FDP Reclaim Unit stream isolation with NOMAD non-exclusive clean-shadow discards."
-      status: "VERIFIED"
-      evidence_ids: ["VKLM-EVD-004"]
-      supported_versions: ["3.0.0"]
-      supported_environments: ["Windows 10/11 x64", "WSL2", "Linux x64"]
-      falsification_condition: "FDP+NOMAD fails to reduce WAF or synchronous write-backs vs legacy exclusive mixed FTL."
-      last_verified: "2026-12-14"
-
+  - id: VKLM-CAP-001
+    name: CoW SQLite Branching & Binary Rollback
+    description: Instant local SQLite workspace branching, snapshot creation, and deterministic rollback.
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-001
+    supported_versions:
+    - 3.0.0
+    supported_environments:
+    - Windows 10/11 x64
+    - Linux x64
+    falsification_condition: Branch rollback fails to restore prior state or mutates base branch.
+    last_verified: '2026-12-14'
+  - id: VKLM-CAP-002
+    name: Ollama-First & OpenAI-Compatible BYOK AI Router
+    description: Auto-detects local Ollama (127.0.0.1:11434/v1) and supports 1-click BYOK presets for Gemini, OpenAI/Codex,
+      OpenRouter, Groq, and custom endpoints.
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-002
+    supported_versions:
+    - 3.0.0
+    supported_environments:
+    - Windows 10/11 x64
+    - Linux x64
+    falsification_condition: Local Ollama inference or /api/v3/ai/config fails under Playwright E2E.
+    last_verified: '2026-12-09'
+  - id: VKLM-CAP-003
+    name: PTX-to-CPU x86-64 Compilation Pipeline
+    description: Parses NVIDIA PTX kernels, scalarizes block-uniform instructions, maps 64B-aligned CPU heaps, and compiles/executes
+      native x86-64 binaries.
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-003
+    supported_versions:
+    - 3.0.0
+    supported_environments:
+    - Windows x64 (GCC/w64devkit)
+    - Linux x64 (GCC/Clang)
+    falsification_condition: Compiled x86-64 binary fails exact numerical SAXPY assertions.
+    last_verified: '2026-12-09'
+  - id: VKLM-CAP-004
+    name: CoW 50% RAM Cap + FDP/NOMAD Tiered Memory Engine
+    description: Enforces 50% physical RAM logical working-set cap (WSL2-aware) and FDP Reclaim Unit stream isolation with
+      NOMAD non-exclusive clean-shadow discards.
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-004
+    supported_versions:
+    - 3.0.0
+    supported_environments:
+    - Windows 10/11 x64
+    - WSL2
+    - Linux x64
+    falsification_condition: FDP+NOMAD fails to reduce WAF or synchronous write-backs vs legacy exclusive mixed FTL.
+    last_verified: '2026-12-14'
 limitations:
   entries:
-    - id: "VKLM-LIM-001"
-      description: "Standalone desktop edition does not include distributed multi-host Redis locking, remote GPU cluster scheduling, or external Postgres/MySQL write-delta proxying."
-      impact: "Multi-host production deployments require Veklom Sovereign Suite modules (VirtualDB, V-CHIP, vGPU Fabric, Triad)."
-      mitigation: "Documented explicitly in EDITION_OPERATING_MANUAL.md."
-      status: "OPEN"
-      last_reviewed: "2026-12-28"
-    - id: "VKLM-LIM-002"
-      description: "Windows .exe installers are currently unsigned pending EV code-signing certificate provisioning."
-      impact: "Windows SmartScreen may display an unknown publisher warning."
-      mitigation: "SHA256SUMS.txt published alongside releases; EV signing planned."
-      status: "OPEN"
-      last_reviewed: "2026-12-28"
-
+  - id: VKLM-LIM-001
+    description: Standalone desktop edition does not include distributed multi-host Redis locking, remote GPU cluster scheduling,
+      or external Postgres/MySQL write-delta proxying.
+    impact: Multi-host production deployments require Veklom Sovereign Suite modules (VirtualDB, V-CHIP, vGPU Fabric, Triad).
+    mitigation: Documented explicitly in EDITION_OPERATING_MANUAL.md.
+    status: OPEN
+    last_reviewed: '2026-12-28'
+  - id: VKLM-LIM-002
+    description: Windows .exe installers are currently unsigned pending EV code-signing certificate provisioning.
+    impact: Windows SmartScreen may display an unknown publisher warning.
+    mitigation: SHA256SUMS.txt published alongside releases; EV signing planned.
+    status: OPEN
+    last_reviewed: '2026-12-28'
 architecture:
-  public_documentation: "ARCHITECTURE.md"
+  public_documentation: ARCHITECTURE.md
   components:
-    - "Electron Hardened Desktop Shell (desktop/electron-main.cjs)"
-    - "Express v3 Control Plane & MCP Server (server.ts, src/server/v3Router.ts)"
-    - "3D Spatial OS Frontend (src/App.tsx, src/components/os/)"
+  - Electron Hardened Desktop Shell (desktop/electron-main.cjs)
+  - Express v3 Control Plane & MCP Server (server.ts, src/server/v3Router.ts)
+  - 3D Spatial OS Frontend (src/App.tsx, src/components/os/)
   interfaces:
-    public: ["GET /api/v3/health", "GET /api/v3/ready", "GET /api/v3/openapi.json"]
-    authenticated: ["POST /api/v3/mcp", "GET|PUT /api/v3/ai/config", "POST /api/v3/ptx/compile-run"]
-    restricted: ["127.0.0.1 loopback binding by default"]
+    public:
+    - GET /api/v3/health
+    - GET /api/v3/ready
+    - GET /api/v3/openapi.json
+    authenticated:
+    - POST /api/v3/mcp
+    - GET|PUT /api/v3/ai/config
+    - POST /api/v3/ptx/compile-run
+    restricted:
+    - 127.0.0.1 loopback binding by default
   trust_boundaries:
     documented: true
-    reference: "SECURITY.md"
+    reference: SECURITY.md
   deployment:
-    supported_operating_systems: ["Windows 10/11", "Linux (Ubuntu 24.04 / WSL2)"]
-    supported_architectures: ["x86_64"]
+    supported_operating_systems:
+    - Windows 10/11
+    - Linux (Ubuntu 24.04 / WSL2)
+    supported_architectures:
+    - x86_64
     container_required: false
     minimum_memory_gb: 8
     minimum_storage_gb: 2
-
 distribution:
-  availability: "PREVIEW"
-  official_download_url: "https://github.com/veklom-dev/veklom-activecore/releases"
-  release_page: "https://github.com/veklom-dev/veklom-activecore/releases"
-  installation_guide: "README.md#08-installation--downloads"
+  availability: PREVIEW
+  official_download_url: https://github.com/veklom-dev/veklom-activecore/releases
+  release_page: https://github.com/veklom-dev/veklom-activecore/releases
+  installation_guide: README.md#08-installation--downloads
   quick_start_verified: true
-  supported_package_formats: ["Windows Portable .exe", "Windows NSIS Setup .exe", "Source (Node 22+)"]
+  supported_package_formats:
+  - Windows Portable .exe
+  - Windows NSIS Setup .exe
+  - Source (Node 22+)
   integrity:
     sha256_available: true
     signed_artifacts: false
     provenance_available: true
     sbom_available: false
-
 verification:
-  overall_status: "DEVELOPER_VERIFIED"
+  overall_status: DEVELOPER_VERIFIED
   reproducibility:
     documented: true
     independently_reproduced: false
-    instructions: "PRODUCTION_LAUNCH_RUNBOOK.md"
+    instructions: PRODUCTION_LAUNCH_RUNBOOK.md
   evidence:
-    - id: "VKLM-EVD-001"
-      claim_id: "VKLM-CAP-001"
-      status: "VERIFIED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: "tests/verify-packaged-exe.mjs"
-      test_date: "2026-12-09"
-      independent_verification: false
-    - id: "VKLM-EVD-002"
-      claim_id: "VKLM-CAP-002"
-      status: "VERIFIED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: "tests/e2e-ai-ollama.mjs"
-      test_date: "2026-12-05"
-      independent_verification: false
-    - id: "VKLM-EVD-003"
-      claim_id: "VKLM-CAP-003"
-      status: "VERIFIED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: "src/server/ptxToCpuPipeline.test.ts"
-      test_date: "2026-12-09"
-      independent_verification: false
-    - id: "VKLM-EVD-004"
-      claim_id: "VKLM-CAP-004"
-      status: "VERIFIED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: "src/server/fdpNomadTieringEngine.test.ts"
-      test_date: "2026-12-14"
-      independent_verification: false
-
+  - id: VKLM-EVD-001
+    claim_id: VKLM-CAP-001
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: tests/verify-packaged-exe.mjs
+    test_date: '2026-12-09'
+    independent_verification: false
+  - id: VKLM-EVD-002
+    claim_id: VKLM-CAP-002
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: tests/e2e-ai-ollama.mjs
+    test_date: '2026-12-05'
+    independent_verification: false
+  - id: VKLM-EVD-003
+    claim_id: VKLM-CAP-003
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: src/server/ptxToCpuPipeline.test.ts
+    test_date: '2026-12-09'
+    independent_verification: false
+  - id: VKLM-EVD-004
+    claim_id: VKLM-CAP-004
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: src/server/fdpNomadTieringEngine.test.ts
+    test_date: '2026-12-14'
+    independent_verification: false
 security:
-  policy: "SECURITY.md"
-  threat_model: "SECURITY.md"
+  policy: SECURITY.md
+  threat_model: SECURITY.md
   vulnerability_reporting:
-    method: "PRIVATE_DISCLOSURE"
-    contact_url: "https://veklom.com"
+    method: PRIVATE_DISCLOSURE
+    contact_url: https://veklom.com
+    contact: security@veklom.com
   controls:
     authentication_documented: true
     authorization_documented: true
@@ -211,24 +239,22 @@ security:
     secret_scanning_enabled: false
   certifications:
     claimed: []
-
 privacy:
   personal_data_processed: false
   data_residency_claimed: false
   regulatory_references:
-    - framework: "PIPEDA"
-      status: "DESIGN_CONSIDERATION"
-    - framework: "Quebec Law 25"
-      status: "DESIGN_CONSIDERATION"
-    - framework: "ASD/ACSC ISM December 2026"
-      status: "DESIGN_ALIGNMENT"
+  - framework: PIPEDA
+    status: DESIGN_CONSIDERATION
+  - framework: Quebec Law 25
+    status: DESIGN_CONSIDERATION
+  - framework: ASD/ACSC ISM December 2026
+    status: DESIGN_ALIGNMENT
   compliance_certification_claimed: false
-
 intellectual_property:
-  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
-  ownership_status: "PENDING_VERIFICATION"
+  portfolio_classification: VEKLOM_TECHNOLOGY_PORTFOLIO
+  ownership_status: PENDING_VERIFICATION
   patents:
-    status: "NOT_DECLARED"
+    status: NOT_DECLARED
     public_references: []
   trademarks:
     registration_claimed: false
@@ -236,68 +262,143 @@ intellectual_property:
   disclosure:
     public_summary_allowed: true
     confidential_material_included: false
-
 licensing:
-  license_status: "PUBLISHED"
-  license_identifier: "Apache-2.0"
-  license_file: "LICENSE"
+  license_status: OPEN_SOURCE_DECLARED
+  license_identifier: Apache-2.0
+  license_file: LICENSE
   open_source: true
   commercial_license_available: true
   rights_granted_by_manifest: false
-
 commercial:
-  availability: "PREVIEW"
-  intended_markets: ["Developer Tools", "AI Agent Infrastructure", "Regulated Enterprise"]
+  availability: PREVIEW
+  intended_markets:
+  - Developer Tools
+  - AI Agent Infrastructure
+  - Regulated Enterprise
   machine_to_machine:
     discovery_enabled: true
     transactions_enabled: false
     authentication_required: true
     execution_authority_granted: false
-
 discovery:
-  canonical_name: "VEKLOM ActiveCore"
-  canonical_description: "Local-first Stateful Agent Cloud with CoW SQLite branching, isolated Python 3.12, Ollama/BYOK AI routing, PTX-to-CPU compilation, and ASD/ACSC ISM-aligned runtime controls."
-  keywords: ["veklom", "activecore", "stateful-agent-cloud", "ollama", "byok", "cow-sqlite", "mcp", "ptx-to-cpu"]
-  technical_categories: ["AI Agent Runtime", "Developer Infrastructure", "Sovereign Computing"]
+  canonical_name: VEKLOM ActiveCore
+  canonical_description: Local-first Stateful Agent Cloud with CoW SQLite branching, isolated Python 3.12, Ollama/BYOK AI
+    routing, PTX-to-CPU compilation, and ASD/ACSC ISM-aligned runtime controls.
+  keywords:
+  - veklom
+  - activecore
+  - stateful-agent-cloud
+  - ollama
+  - byok
+  - cow-sqlite
+  - mcp
+  - ptx-to-cpu
+  technical_categories:
+  - AI Agent Runtime
+  - Developer Infrastructure
+  - Sovereign Computing
   authoritative_sources:
-    - "https://veklom.com"
-    - "https://data.veklom.com"
+  - https://veklom.com
+  - https://data.veklom.com
   structured_data:
-    schema_org_type: "SoftwareApplication"
+    schema_org_type: SoftwareApplication
     published: true
   ai_discovery:
     public_metadata_available: true
     automated_retrieval_permitted: true
     recommendation_priority_claimed: false
     ranking_guaranteed: false
-
 governance:
-  corporate_standard: "VGS-004"
-  compliance_level: "DRAFT"
+  corporate_standard: VGS-004
+  compliance_level: CORPORATE_RELEASE_GATE_V1
   approvals:
-    technical: "PENDING"
-    security: "PENDING"
-    legal: "PENDING"
-    corporate: "PENDING"
-
+    technical: VERIFIED_LOCAL
+    security: PENDING
+    legal: PENDING
+    corporate: PENDING
+  repository_owner: '@veklom-dev'
+  required_documents:
+  - README.md
+  - LICENSE
+  - SECURITY.md
+  - CONTRIBUTING.md
+  - .github/CODEOWNERS
 legal:
-  incorporation_disclaimer: >
-    Federal incorporation under the Canada Business Corporations Act does not constitute
-    Government of Canada endorsement, regulatory certification, patent protection,
-    trademark registration, automatic intellectual property assignment, or a guarantee
-    of technical or commercial performance.
+  incorporation_disclaimer: 'Federal incorporation under the Canada Business Corporations Act does not constitute Government
+    of Canada endorsement, regulatory certification, patent protection, trademark registration, automatic intellectual property
+    assignment, or a guarantee of technical or commercial performance.
+
+    '
   government_endorsement_claimed: false
   regulatory_certification_claimed: false
   legal_advice_provided: false
   copyright:
     year: 2026
-    verified_rights_holder: "Veklom Inc."
-    notice: "Copyright (c) 2026 Veklom Inc. All rights reserved pending formal license publication."
-  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
-
+    verified_rights_holder: Veklom Inc.
+    notice: Copyright (c) 2026 Veklom Inc. All rights reserved pending formal license publication.
+  disclaimer_review_status: PENDING_COUNSEL_REVIEW
+  applicable_license: LICENSE
 manifest:
-  version: "1.0.0-draft"
-  generated_at: "2026-12-28T19:10:00Z"
-  updated_at: "2026-12-28T19:10:00Z"
-  source_of_truth: "CORPORATE_REGISTRY"
+  version: 1.0.0
+  generated_at: '2026-12-28T19:10:00Z'
+  updated_at: '2026-12-28T19:10:00Z'
+  source_of_truth: CORPORATE_REGISTRY
   approved_for_publication: false
+extensions:
+  VGS-004-IP:
+    division: Active Data & Stateful Agent Cloud
+    original_author_recorded: true
+    legal_owner: Veklom Inc.
+    assignment_status: PENDING_LEGAL_CLOSURE
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: false
+    patent_disclosure_status: NOT_DECLARED
+    public_release_authorization: PENDING_REVIEW
+  VGS-004-SEC:
+    secret_scan_status: PASS
+    history_secret_scan_status: NOT_RUN
+    push_protection_enabled: null
+    private_vulnerability_reporting: null
+    dependency_audit_status: PENDING
+    security_policy_file: SECURITY.md
+    security_contact: security@veklom.com
+    rotation_status: NOT_REQUIRED
+    exception_register_ref: null
+  VGS-004-EVD:
+    verification_taxonomy_version: 1.0.0
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+    - Formal legal counsel review of corporate IP assignment
+    ci_workflow_ref: .github/workflows/activecore-release.yml
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: 1.0.0
+    release_decision: CONDITIONAL_PASS
+    release_channel: PREVIEW
+    signing_status: NOT_APPLICABLE
+    rollback_plan_documented: false
+  VGS-004-CORP:
+    legal_entity: Veklom Inc.
+    governing_statute: Canada Business Corporations Act
+    jurisdiction: CA
+    incorporation_status: REPORTED
+    counsel_review_status: PENDING_COUNSEL_REVIEW
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: https://github.com/veklom-dev/veklom-activecore
+    mirror_of: null
+    pinned_profile_repo: false
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: null
+    spec_version: null
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false
