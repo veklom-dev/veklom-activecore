@@ -11,6 +11,7 @@ import {
   Zap,
   Radio,
 } from 'lucide-react';
+import { VeklomActivityCue } from '../VeklomActivityCue';
 import {
   v3Api,
   type CrossBorderTransferResponse,
@@ -289,7 +290,11 @@ export function GlobalCompliancePanel({ initialSubTab = 'jurisdictions' }: Globa
             onClick={() => void handleRunAutonomousScan()}
             className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 font-sans text-[11px] font-medium text-white hover:bg-slate-800 disabled:opacity-50"
           >
-            <RefreshCw className={`h-3 w-3 ${scanning ? 'animate-spin' : ''}`} aria-hidden="true" />
+            {scanning ? (
+              <VeklomActivityCue kind="discovery" condition="active" size={12} showCaption={false} />
+            ) : (
+              <RefreshCw className="h-3 w-3" aria-hidden="true" />
+            )}
             {scanning ? 'Syncing...' : 'Sync Now'}
           </button>
         </div>
@@ -895,7 +900,11 @@ export function GlobalCompliancePanel({ initialSubTab = 'jurisdictions' }: Globa
                 onClick={() => void handleRunUdpProbe()}
                 className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1 text-[11px] font-medium text-white hover:bg-blue-700 disabled:opacity-50"
               >
-                <RefreshCw className={`h-3 w-3 ${udpProbing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                {udpProbing ? (
+                  <VeklomActivityCue kind="transport" condition="active" size={12} showCaption={false} />
+                ) : (
+                  <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                )}
                 {udpProbing ? 'Sending UDP...' : 'Send 40 Real UDP Packets'}
               </button>
             </div>

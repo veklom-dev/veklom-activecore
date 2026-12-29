@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Activity, AlertTriangle, CheckCircle2, Cpu, HardDrive, Play, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
+import { VeklomActivityCue } from '../VeklomActivityCue';
 import {
   v3Api,
   type FabricMonitorConfig,
@@ -175,7 +176,11 @@ export function FabricMonitorPanel({
           disabled={refreshing}
           className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
         >
-          <RefreshCw className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+          {refreshing ? (
+            <VeklomActivityCue kind="transport" condition="active" size={12} showCaption={false} />
+          ) : (
+            <RefreshCw className="h-3 w-3" aria-hidden="true" />
+          )}
           Sample Now
         </button>
       </div>
