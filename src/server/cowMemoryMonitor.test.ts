@@ -43,3 +43,23 @@ test('deploy/configure-cow-memory.sh enforces vm.overcommit_memory=1, THP=never,
   assert.ok(content.includes('echo never'));
   assert.ok(content.includes('WORKING_SET_CAP_MB=$(( TOTAL_MEM_MB / 2 ))'));
 });
+
+test('deploy/configure-cow-memory.ps1 provides Windows parity 50% RAM cap & .wslconfig alignment', () => {
+  const scriptPath = path.resolve('deploy/configure-cow-memory.ps1');
+  const content = fs.readFileSync(scriptPath, 'utf8');
+  assert.ok(content.includes('Win32_ComputerSystem'));
+  assert.ok(content.includes('$totalRamBytes * 0.5'));
+  assert.ok(content.includes('autoMemoryReclaim=gradual'));
+  assert.ok(content.includes('ACTIVECORE_COW_MAX_WORKING_SET_BYTES'));
+});
+
+test('desktop/update-policy.cjs enforces opt-in GitHub Releases updates without silent auto-install', async () => {
+  const mod = await import('../../desktop/update-policy.cjs');
+  const policy = mod.UPDATE_POLICY ?? mod.default?.UPDATE_POLICY;
+  assert.equal(policy.provider, 'github');
+  assert.equal(policy.owner, 'veklom-dev');
+  assert.equal(policy.repo, 'veklom-activecore');
+  assert.equal(policy.autoDownload, false);
+  assert.equal(policy.autoInstallOnAppQuit, false);
+  assert.equal(policy.requireUserConsent, true);
+});

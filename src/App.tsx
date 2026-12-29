@@ -20,6 +20,7 @@ import { AiModelsModal } from './components/os/AiModelsModal';
 import { OsTaskbarDock, type OsAppId } from './components/os/OsTaskbarDock';
 import { WorkspaceModal } from './components/os/WorkspaceModal';
 import { OfflineIndicator } from './components/os/PWAInstallButton';
+import { ActiveCoreLandingView } from './components/ActiveCoreLandingView';
 import {
   v3Api,
   type AuditEventRecord,
@@ -45,6 +46,13 @@ const DEFAULT_POLICY: RuntimeGuardrailPolicy = {
 };
 
 export default function App() {
+  const [osMode, setOsMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('os') === '1') return true;
+    if (params.get('view') === 'landing') return false;
+    return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  });
   const [workspaces, setWorkspaces] = useState<ClientWorkspace[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -105,11 +113,13 @@ export default function App() {
   }, [activeWorkspaceId]);
 
   useEffect(() => {
+    if (!osMode) return;
     void loadInitialState();
-  }, []);
+  }, [osMode]);
 
   // Subscribe to live Server-Sent Events (/api/v3/telemetry/stream) for real Linux host telemetry
   useEffect(() => {
+    if (!osMode) return;
     const es = new EventSource('/api/v3/telemetry/stream');
     const onTelemetry = (ev: MessageEvent) => {
       try {
@@ -125,7 +135,7 @@ export default function App() {
       es.removeEventListener('telemetry', onTelemetry as EventListener);
       es.close();
     };
-  }, []);
+  }, [osMode]);
 
   const activeWorkspace = useMemo(
     () => workspaces.find((w) => w.id === activeWorkspaceId) ?? workspaces[0] ?? null,
@@ -449,6 +459,10 @@ export default function App() {
   function handleBillingUpdated(summary: BillingSummaryResponse, updatedWs?: ClientWorkspace) {
     setBilling(summary);
     if (updatedWs) replaceWorkspace(updatedWs);
+  }
+
+  if (!osMode) {
+    return <ActiveCoreLandingView onLaunchLocalOs={() => setOsMode(true)} />;
   }
 
   if (loading) {

@@ -16,6 +16,7 @@ directories:
 files:
   - desktop/electron-main.cjs
   - desktop/preload.cjs
+  - desktop/update-policy.cjs
   - dist/**/*
   - dist-server/**/*
   - compliance-profiles/**/*
@@ -36,6 +37,11 @@ win:
     - target: portable
       arch:
         - x64
+
+publish:
+  provider: github
+  owner: veklom-dev
+  repo: veklom-activecore
 
 nsis:
   oneClick: false

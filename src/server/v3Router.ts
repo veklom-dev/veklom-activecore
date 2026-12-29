@@ -43,6 +43,11 @@ import {
   runFdpNomadHeadToHeadBenchmark,
 } from './fdpNomadTieringEngine.ts';
 import {
+  discoverVeklomdBinary,
+  runBoundedVeklomdShmProbe,
+} from './veklomdBridge.ts';
+import { runJobObjectSelfTest } from './jobObjectGuard.ts';
+import {
   ALL_JURISDICTION_CODES,
   JurisdictionAutonomousWorker,
   buildDesktopPackageManifest,
@@ -5649,6 +5654,27 @@ export function createV3Router(store: ActiveCoreStore): Router {
       dramCapacityPages: typeof body.dramCapacityPages === 'number' ? body.dramCapacityPages : undefined,
     });
     return sendOk(res, req, result);
+  });
+
+  router.get('/coordination/veklomd-status', (req: ReqWithMeta, res: Response) => {
+    return sendOk(res, req, discoverVeklomdBinary());
+  });
+
+  router.post('/coordination/veklomd-probe', (req: ReqWithMeta, res: Response) => {
+    const body = isPlainObject(req.body) ? req.body : {};
+    const result = runBoundedVeklomdShmProbe({
+      roundTrips: typeof body.roundTrips === 'number' ? body.roundTrips : 200,
+      timeoutMs: typeof body.timeoutMs === 'number' ? body.timeoutMs : 12000,
+    });
+    return sendOk(res, req, result, result.ok ? 200 : 503);
+  });
+
+  router.post('/memory/job-guard/test', (req: ReqWithMeta, res: Response) => {
+    const body = isPlainObject(req.body) ? req.body : {};
+    const limitMb = typeof body.limitMb === 'number' ? Math.max(1, Math.min(4096, Math.floor(body.limitMb))) : 64;
+    const allocMb = typeof body.allocMb === 'number' ? Math.max(1, Math.min(4096, Math.floor(body.allocMb))) : 96;
+    const result = runJobObjectSelfTest(limitMb, allocMb);
+    return sendOk(res, req, result, result.ok ? 200 : 503);
   });
 
   // Catch-all JSON 404 inside /api/v3
