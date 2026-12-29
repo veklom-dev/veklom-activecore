@@ -648,7 +648,10 @@ export class SovereignSwitchboardService {
   private recentReceipts: VfracReceipt[] = [];
   private recentVerdicts: BucketBVerdict[] = [];
   private recentSettlements: X402SettlementRecord[] = [];
-  private payToEvm = '0x71C9A8E4B2F04D928E1C6A35B88E409F5D21A402';
+  private payToEvm =
+    process.env.VEKLOM_X402_PAY_TO?.trim() ||
+    process.env.X402_PAY_TO?.trim() ||
+    '0x3a74772e925b54F7dAD7FD95c9Ba30825033f970';
   private payToSolana = 'Vek1omNexusSovereignVau1t9x412PayToAddress11';
   private primaryX402Network: SupportedX402Network = 'base';
   private smartBridgeRequests = 0;
