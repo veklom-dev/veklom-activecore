@@ -16,3 +16,7 @@ Veklom ActiveCore is engineered against the **Australian Signals Directorate (AS
 
 ## Reporting a Vulnerability
 Please report security issues privately to the VEKLOM security maintainers with reproduction steps and affected component/version. Actively exploited or internet-facing critical vulnerabilities follow ASD ISM December 2026 SLAs (`ISM-2183..2192`: 1h temporary mitigation / 24h permanent remediation).
+
+## Coordinated Private Disclosure Contact
+
+Please report suspected security vulnerabilities privately to **`security@veklom.com`** (or via GitHub Private Vulnerability Reporting when enabled) rather than opening a public issue. Do not include live secrets, private keys, or exploitable payloads in public issues or pull requests.
